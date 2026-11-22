@@ -10,7 +10,7 @@ Recomputed from the artifact, never restated:
   - cells won per family and per model, after collapsing context-length
     variants (`chronos_2_ctx968` -> `chronos_2`) and keeping the lowest
     MASE per (cell, model)
-  - Toto's cell coverage and rank distribution
+  - Toto's cell coverage, win count and rank distribution
   - TimesFM's missing cells, which make its denominator smaller
   - the Bangkok PM2.5 best-foundation vs best-naive table
 
@@ -199,11 +199,13 @@ def main() -> int:
     check(f"README says Toto ran all {len(toto_cells)} cells",
           len(toto_cells) == n_cells and
           f"ran all {n_cells} cells" in readme, f"{len(toto_cells)} cells")
-    check(f"README quotes mean rank {mean_rank:.1f} of {n_models} "
-          f"(best {min(ranks)}, worst {max(ranks)}), won none",
-          wins["toto_2p0"] == 0 and
-          f"mean rank of {mean_rank:.1f} out of {n_models} "
-          f"(best {min(ranks)}, worst {max(ranks)}) and won none" in readme)
+    toto_claim = (f"ran all {n_cells} cells and won {wins['toto_2p0']}. "
+                  f"Its mean rank was {mean_rank:.1f} out of {n_models} "
+                  f"(best {min(ranks)}, worst {max(ranks)}).")
+    check(f"README says Toto won {wins['toto_2p0']}, mean rank "
+          f"{mean_rank:.1f} of {n_models} (best {min(ranks)}, "
+          f"worst {max(ranks)})",
+          toto_claim in readme, f"expected: {toto_claim}")
 
     print("TimesFM's smaller denominator:")
     missing = [c for c in cells if (c, "timesfm_2p5") not in best]

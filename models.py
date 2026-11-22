@@ -357,8 +357,8 @@ def default_registry(fm_context: int = 2048) -> list[BaseModel]:
 # so the harness can report them as skipped-with-reason instead of pretending the field
 # is complete. Measured with `pip install --dry-run` on 2026-07-29.
 UNAVAILABLE = {
-    "toto_2p0": ("Datadog Toto, checkpoint Toto-Open-Base-1.0 (the newer Toto-2.0 "
-                 "family tops GIFT-Eval; the key toto_2p0 is a slip from the toto-ts "
+    "toto_2p0": ("Datadog Toto, checkpoint Toto-Open-Base-1.0 (not the newer Toto-2.0 "
+                 "family; the key toto_2p0 is a slip from the toto-ts "
                  "0.2.0 package version). `toto-ts==0.2.0` downgrades torch 2.11->2.7, "
                  "numpy 2.2.6->1.26.4, pandas 2.3.3->2.2.3 and hard-pins "
                  "jupyter==1.1.1. Needs its own venv."),

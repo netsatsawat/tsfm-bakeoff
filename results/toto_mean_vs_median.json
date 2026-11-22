@@ -1,0 +1,377 @@
+{
+ "note": "Toto-Open-Base-1.0 (artifact key toto_2p0). MASE as in score.py; ranks over the 13 models per cell after merging context variants.",
+ "mean_rank_with_toto_on_mean": {
+  "moirai_2": 3.842,
+  "chronos_bolt_small": 4.237,
+  "chronos_2": 2.658,
+  "timesfm_2p5": 2.944,
+  "seasonal_profile": 8.0,
+  "seasonal_naive": 9.026,
+  "gbdt_calendar": 9.289,
+  "naive_last": 9.737,
+  "autotheta": 7.158,
+  "naive_mean": 8.895,
+  "mstl": 7.526,
+  "toto_2p0": 9.789,
+  "autoets": 7.368
+ },
+ "mean_rank_with_toto_on_median": {
+  "moirai_2": 4.211,
+  "chronos_bolt_small": 4.658,
+  "chronos_2": 2.947,
+  "toto_2p0": 4.447,
+  "timesfm_2p5": 3.222,
+  "seasonal_profile": 8.553,
+  "seasonal_naive": 9.526,
+  "gbdt_calendar": 9.737,
+  "naive_last": 10.158,
+  "autotheta": 7.816,
+  "naive_mean": 9.237,
+  "mstl": 8.158,
+  "autoets": 7.816
+ },
+ "cells": [
+  {
+   "cell": "bangkok_pm25_1h#h168",
+   "toto_mase_mean": 2.8513,
+   "toto_mase_median": 0.8989,
+   "toto_rank_mean": 12,
+   "toto_rank_median": 4,
+   "winner_mean": "moirai_2",
+   "winner_median": "moirai_2"
+  },
+  {
+   "cell": "bangkok_pm25_1h#h24",
+   "toto_mase_mean": 0.8622,
+   "toto_mase_median": 0.6693,
+   "toto_rank_mean": 11,
+   "toto_rank_median": 6,
+   "winner_mean": "naive_last",
+   "winner_median": "naive_last"
+  },
+  {
+   "cell": "bangkok_pm25_1h#h336",
+   "toto_mase_mean": 5.6873,
+   "toto_mase_median": 0.9669,
+   "toto_rank_mean": 12,
+   "toto_rank_median": 2,
+   "winner_mean": "moirai_2",
+   "winner_median": "moirai_2"
+  },
+  {
+   "cell": "bangkok_pm25_1h#h720",
+   "toto_mase_mean": 70.6193,
+   "toto_mase_median": 0.9682,
+   "toto_rank_mean": 13,
+   "toto_rank_median": 1,
+   "winner_mean": "moirai_2",
+   "winner_median": "toto_2p0"
+  },
+  {
+   "cell": "bangkok_temp_1h#h168",
+   "toto_mase_mean": 1.2537,
+   "toto_mase_median": 1.0905,
+   "toto_rank_mean": 6,
+   "toto_rank_median": 5,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "bangkok_temp_1h#h24",
+   "toto_mase_mean": 0.9994,
+   "toto_mase_median": 0.9438,
+   "toto_rank_mean": 5,
+   "toto_rank_median": 5,
+   "winner_mean": "chronos_bolt_small",
+   "winner_median": "chronos_bolt_small"
+  },
+  {
+   "cell": "bangkok_temp_1h#h336",
+   "toto_mase_mean": 1.7063,
+   "toto_mase_median": 1.2292,
+   "toto_rank_mean": 8,
+   "toto_rank_median": 5,
+   "winner_mean": "chronos_bolt_small",
+   "winner_median": "chronos_bolt_small"
+  },
+  {
+   "cell": "bangkok_temp_1h#h720",
+   "toto_mase_mean": 4.2922,
+   "toto_mase_median": 1.5249,
+   "toto_rank_mean": 13,
+   "toto_rank_median": 6,
+   "winner_mean": "timesfm_2p5",
+   "winner_median": "timesfm_2p5"
+  },
+  {
+   "cell": "boom_telemetry_5t@ds-139-5T_v003#h2016",
+   "toto_mase_mean": 22.3735,
+   "toto_mase_median": 0.5737,
+   "toto_rank_mean": 12,
+   "toto_rank_median": 3,
+   "winner_mean": "naive_mean",
+   "winner_median": "naive_mean"
+  },
+  {
+   "cell": "boom_telemetry_5t@ds-139-5T_v003#h288",
+   "toto_mase_mean": 3.7766,
+   "toto_mase_median": 0.6044,
+   "toto_rank_mean": 13,
+   "toto_rank_median": 2,
+   "winner_mean": "naive_last",
+   "winner_median": "naive_last"
+  },
+  {
+   "cell": "btc_returns_1h#h168",
+   "toto_mase_mean": 0.7992,
+   "toto_mase_median": 0.6997,
+   "toto_rank_mean": 10,
+   "toto_rank_median": 7,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "btc_returns_1h#h24",
+   "toto_mase_mean": 0.7348,
+   "toto_mase_median": 0.6826,
+   "toto_rank_mean": 9,
+   "toto_rank_median": 7,
+   "winner_mean": "chronos_bolt_small",
+   "winner_median": "chronos_bolt_small"
+  },
+  {
+   "cell": "btc_returns_1h#h336",
+   "toto_mase_mean": 0.809,
+   "toto_mase_median": 0.7073,
+   "toto_rank_mean": 10,
+   "toto_rank_median": 6,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "btc_returns_1h#h720",
+   "toto_mase_mean": 1.0674,
+   "toto_mase_median": 0.7476,
+   "toto_rank_mean": 10,
+   "toto_rank_median": 5,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "btc_usd_1h#h168",
+   "toto_mase_mean": 2.8447,
+   "toto_mase_median": 1.6899,
+   "toto_rank_mean": 12,
+   "toto_rank_median": 2,
+   "winner_mean": "timesfm_2p5",
+   "winner_median": "timesfm_2p5"
+  },
+  {
+   "cell": "btc_usd_1h#h24",
+   "toto_mase_mean": 0.7833,
+   "toto_mase_median": 0.5556,
+   "toto_rank_mean": 9,
+   "toto_rank_median": 1,
+   "winner_mean": "chronos_2",
+   "winner_median": "toto_2p0"
+  },
+  {
+   "cell": "btc_usd_1h#h336",
+   "toto_mase_mean": 5.2912,
+   "toto_mase_median": 2.7285,
+   "toto_rank_mean": 12,
+   "toto_rank_median": 1,
+   "winner_mean": "gbdt_calendar",
+   "winner_median": "toto_2p0"
+  },
+  {
+   "cell": "btc_usd_1h#h720",
+   "toto_mase_mean": 29.8891,
+   "toto_mase_median": 5.29,
+   "toto_rank_mean": 13,
+   "toto_rank_median": 8,
+   "winner_mean": "mstl",
+   "winner_median": "mstl"
+  },
+  {
+   "cell": "london_temp_1h#h168",
+   "toto_mase_mean": 1.8467,
+   "toto_mase_median": 1.6923,
+   "toto_rank_mean": 4,
+   "toto_rank_median": 3,
+   "winner_mean": "chronos_bolt_small",
+   "winner_median": "chronos_bolt_small"
+  },
+  {
+   "cell": "london_temp_1h#h24",
+   "toto_mase_mean": 0.8251,
+   "toto_mase_median": 0.7824,
+   "toto_rank_mean": 5,
+   "toto_rank_median": 2,
+   "winner_mean": "timesfm_2p5",
+   "winner_median": "timesfm_2p5"
+  },
+  {
+   "cell": "london_temp_1h#h336",
+   "toto_mase_mean": 2.9777,
+   "toto_mase_median": 2.0501,
+   "toto_rank_mean": 12,
+   "toto_rank_median": 4,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "london_temp_1h#h720",
+   "toto_mase_mean": 5.5889,
+   "toto_mase_median": 2.152,
+   "toto_rank_mean": 13,
+   "toto_rank_median": 4,
+   "winner_mean": "chronos_bolt_small",
+   "winner_median": "chronos_bolt_small"
+  },
+  {
+   "cell": "quake_magnitude_seq#h168",
+   "toto_mase_mean": 4.3326,
+   "toto_mase_median": 0.7458,
+   "toto_rank_mean": 13,
+   "toto_rank_median": 2,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "quake_magnitude_seq#h24",
+   "toto_mase_mean": 1.4417,
+   "toto_mase_median": 0.7922,
+   "toto_rank_mean": 13,
+   "toto_rank_median": 5,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "quake_magnitude_seq#h336",
+   "toto_mase_mean": 7.9652,
+   "toto_mase_median": 0.7559,
+   "toto_rank_mean": 13,
+   "toto_rank_median": 4,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "quake_magnitude_seq#h720",
+   "toto_mase_mean": 6.5343,
+   "toto_mase_median": 0.761,
+   "toto_rank_mean": 13,
+   "toto_rank_median": 3,
+   "winner_mean": "timesfm_2p5",
+   "winner_median": "timesfm_2p5"
+  },
+  {
+   "cell": "uk_demand_30min#h1440",
+   "toto_mase_mean": 23.0686,
+   "toto_mase_median": 1.3306,
+   "toto_rank_mean": 12,
+   "toto_rank_median": 3,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "uk_demand_30min#h336",
+   "toto_mase_mean": 1.8446,
+   "toto_mase_median": 0.9319,
+   "toto_rank_mean": 9,
+   "toto_rank_median": 4,
+   "winner_mean": "moirai_2",
+   "winner_median": "moirai_2"
+  },
+  {
+   "cell": "uk_demand_30min#h48",
+   "toto_mase_mean": 0.6686,
+   "toto_mase_median": 0.639,
+   "toto_rank_mean": 4,
+   "toto_rank_median": 3,
+   "winner_mean": "timesfm_2p5",
+   "winner_median": "timesfm_2p5"
+  },
+  {
+   "cell": "uk_demand_30min#h672",
+   "toto_mase_mean": 3.3966,
+   "toto_mase_median": 1.1393,
+   "toto_rank_mean": 12,
+   "toto_rank_median": 4,
+   "winner_mean": "timesfm_2p5",
+   "winner_median": "timesfm_2p5"
+  },
+  {
+   "cell": "uk_demand_daily#h1",
+   "toto_mase_mean": 0.7551,
+   "toto_mase_median": 0.7257,
+   "toto_rank_mean": 8,
+   "toto_rank_median": 8,
+   "winner_mean": "autotheta",
+   "winner_median": "autotheta"
+  },
+  {
+   "cell": "uk_demand_daily#h14",
+   "toto_mase_mean": 1.1799,
+   "toto_mase_median": 0.9815,
+   "toto_rank_mean": 9,
+   "toto_rank_median": 3,
+   "winner_mean": "moirai_2",
+   "winner_median": "moirai_2"
+  },
+  {
+   "cell": "uk_demand_daily#h30",
+   "toto_mase_mean": 1.4731,
+   "toto_mase_median": 1.42,
+   "toto_rank_mean": 8,
+   "toto_rank_median": 8,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "uk_demand_daily#h7",
+   "toto_mase_mean": 1.1094,
+   "toto_mase_median": 1.0006,
+   "toto_rank_mean": 8,
+   "toto_rank_median": 8,
+   "winner_mean": "moirai_2",
+   "winner_median": "moirai_2"
+  },
+  {
+   "cell": "white_noise_synth#h168",
+   "toto_mase_mean": 0.7098,
+   "toto_mase_median": 0.6965,
+   "toto_rank_mean": 7,
+   "toto_rank_median": 6,
+   "winner_mean": "naive_mean",
+   "winner_median": "naive_mean"
+  },
+  {
+   "cell": "white_noise_synth#h24",
+   "toto_mase_mean": 0.746,
+   "toto_mase_median": 0.7338,
+   "toto_rank_mean": 7,
+   "toto_rank_median": 7,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  },
+  {
+   "cell": "white_noise_synth#h336",
+   "toto_mase_mean": 0.7127,
+   "toto_mase_median": 0.7049,
+   "toto_rank_mean": 6,
+   "toto_rank_median": 6,
+   "winner_mean": "naive_mean",
+   "winner_median": "naive_mean"
+  },
+  {
+   "cell": "white_noise_synth#h720",
+   "toto_mase_mean": 0.718,
+   "toto_mase_median": 0.7095,
+   "toto_rank_mean": 6,
+   "toto_rank_median": 6,
+   "winner_mean": "chronos_2",
+   "winner_median": "chronos_2"
+  }
+ ]
+}

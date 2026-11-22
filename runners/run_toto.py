@@ -2,7 +2,7 @@
 """Toto (Datadog) runner, in its own virtualenv.
 
 The checkpoint is Toto-Open-Base-1.0, the openly released model. Datadog's newer
-Toto-2.0 family (which tops GIFT-Eval) was not runnable here; rerunning with it is
+Toto-2.0 family (released 14 May 2026) was not runnable here; rerunning with it is
 queued future work. The result key "toto_2p0" is a naming slip kept for artifact
 compatibility: it came from the toto-ts 0.2.0 PACKAGE version, not a model generation.
 
@@ -110,9 +110,11 @@ def main():
                 samples = samples.reshape(1, -1) if horizon == 1 else samples.reshape(-1, 1)
             elif samples.shape[0] != horizon:
                 samples = samples.T
-            # Sample mean as the point forecast. Other adapters emit medians, which
-            # MAE favors; the mix is disclosed in README "Threats to validity".
-            point = samples.mean(axis=1)
+            # Median of the samples as the point forecast, the statistic Chronos-2 and
+            # Moirai-2 are scored on. Until 22 Nov 2026 this was the sample mean, and a few
+            # extreme draws dragged it far off at long horizons (MASE 70.6 on the 30-day
+            # Bangkok PM2.5 cell). The saved forecasts were rewritten from their q50 column.
+            point = np.median(samples, axis=1)
             qs = np.quantile(samples, DECILES, axis=1).T                    # (horizon, 9)
             for s in range(horizon):
                 r = {"origin": o, "step": s, "point": float(point[s])}

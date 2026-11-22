@@ -96,7 +96,7 @@ protocol, recomputed from results/cross_env_scores.json:
   ok  README headline states 38 cells, 10 datasets, horizons of 1, 7, 14 and 30 days, 13 models
   ...
 cells won per family:
-  ok  README family table: **Foundation** 30
+  ok  README family table: **Foundation** 31
   ...
 Bangkok PM2.5, best foundation vs best naive:
   ok  README horizon table: 1-day | 0.647 | **0.589** | naive_last
@@ -147,7 +147,8 @@ under Metric definitions), `cov80` (how often the true value fell inside the mod
 80% band), `n` (origins scored) and `env` (which environment produced the forecast). It
 then writes the artifact. `results/matrix.log` is the log of the first full pass over
 all 38 cells. One Toto cell was re-run afterwards (see the caveats), so that log lacks
-that one Toto row.
+that one Toto row. The Toto scores in that log also predate the switch to Toto's
+median (see Threats to validity).
 
 Three things the commands above do not say on their own:
 
@@ -206,10 +207,10 @@ rows sum to 38:
 
 | family | cells won |
 |---|---|
-| **Foundation** | **30** |
+| **Foundation** | **31** |
 | Naive | 5 |
 | Classical | 2 |
-| ML (GBDT) | 1 |
+| ML (GBDT) | 0 |
 
 Cells won by each foundation model, again out of 38. TimesFM's count is out of 36,
 because it could not run two of the cells. In the table below, Chronos-2 is shown in bold
@@ -218,11 +219,11 @@ down:
 
 | model | cells won |
 |---|---|
-| Chronos-2 | **13** |
+| Chronos-2 | **12** |
 | TimesFM 2.5 | 6 |
-| Moirai-2 | 6 |
+| Moirai-2 | 5 |
 | Chronos-Bolt | 5 |
-| **Toto (Toto-Open-Base-1.0)** | **0** |
+| **Toto (Toto-Open-Base-1.0)** | **3** |
 
 Pretrained models won about four cells in five. A one-line naive rule still won five.
 The winner also changes with the horizon on the same data. If you are choosing a model,
@@ -236,25 +237,43 @@ workhorse, a statistical model fitted to each series. The seasonal naive repeats
 season's values.) If you are benchmarking a foundation model against AutoETS to decide
 whether to adopt one, this study already says yes: AutoETS lost every cell.
 
-### Toto, the open version of a leaderboard-topping model, won nothing either
+### Toto won 3 cells when it was scored on its median
 
-A naming correction first, because an earlier draft of this study got it wrong. The
+> **Correction, 22 Nov 2026.** This section used to say Toto won no cells and had a mean
+> rank of 9.8. Toto was scored on the mean of its 256 samples until this correction. At
+> long horizons a few extreme samples dragged that mean far from the real values. On the
+> 30-day Bangkok PM2.5 cell its MASE was 70.6 on the mean and is 0.968 on the median.
+> Toto is now scored on the median. The win tables above and the Bangkok PM2.5 table
+> below use the new scores. The section also said the newer Toto-2.0 tops GIFT-Eval, a
+> public leaderboard of time-series models. On 22 Nov 2026 Toto-2.0's best entry there
+> was 33rd of 174. I have withdrawn that line and the one saying rank on one benchmark
+> does not predict rank on another.
+
+A naming correction too, because an earlier draft of this study got it wrong. The
 checkpoint benchmarked here is **Toto-Open-Base-1.0**, Datadog's openly released
-model. It is not the newer Toto-2.0 family that currently tops GIFT-Eval, a public
-leaderboard of time-series models. In the artifact this model is labelled `toto_2p0`.
+model. It is not the newer Toto-2.0 family that Datadog released on 14 May 2026.
+In the artifact this model is labelled `toto_2p0`.
 That label is wrong (it came from the version number of the `toto-ts` package, 0.2.0)
 and is kept so the file stays consistent with itself.
 
-That checkpoint ran all 38 cells with a mean rank of 9.8 out of 13 (best 4, worst 13) and won none.
+That checkpoint ran all 38 cells and won 3. Its mean rank was 4.4 out of 13 (best 1, worst 8).
 The mean rank is Toto's position in each cell's MASE ranking, averaged over the 38
-cells. Toto usually landed in the bottom third. That includes the BOOM cells, where it
-should be strongest, because BOOM is Datadog's own benchmark and Toto trains on
-Datadog's server-monitoring data (telemetry). Part of this study is home turf for it.
+cells. BOOM is Datadog's own benchmark, and Toto trains on Datadog's server-monitoring
+data (telemetry). Toto ranked 2nd on the 1-day BOOM cell and 3rd on the 7-day one.
 
-The honest conclusion has two parts. A newer Toto tops a public leaderboard, and that
-tells you nothing about how this older, open Toto does on your data at your horizon.
-Rank on one benchmark does not predict rank on another. Measure your own series.
-Rerunning with the Toto-2.0 weights is queued as future work.
+Toto's 3 wins are the 30-day Bangkok PM2.5 cell and the 1-day and 14-day BTC/USD
+cells. It beat Chronos-2 by 1.7% on the 1-day BTC/USD cell. On the 14-day cell it beat
+the GBDT by 3.5%. The caveats below count gaps that small as ties. On PM2.5 it beat
+Moirai-2 by 9.5%. No other foundation-model win in the study had a gap of 5% or more.
+The second caveat below applies to that PM2.5 cell: its 16 forecast windows mostly overlap.
+
+The honest conclusion has two parts. First, scoring Toto on the median of its samples
+moved it from last place to 4th by mean rank. If a model returns samples and you score
+it with MASE, take the median of the samples as its forecast. Second, the foundation
+models took the top 5 places by mean rank. Their order matches GIFT-Eval's ranking on
+22 Nov 2026: Chronos-2, TimesFM 2.5, Moirai-2, Toto, then Chronos-Bolt. Because
+Moirai-2, Toto and Chronos-Bolt are less than half a place apart, I would treat those 3
+as tied. Rerunning with the Toto-2.0 weights is queued as future work.
 
 ### The horizon changes the winner on the same data
 
@@ -266,11 +285,12 @@ no better than a repeat-last-season guess. Bold marks the row's winner:
 | 1-day | 0.647 | **0.589** | naive_last |
 | 7-day | **0.833** | 0.964 | Moirai-2 |
 | 14-day | **0.962** | 1.098 | Moirai-2 |
-| 30-day | **1.060** | 1.100 | Moirai-2 |
+| 30-day | **0.968** | 1.100 | Toto |
 
 At one day ahead, repeating the last value beats every pretrained model. From seven
-days out, Moirai-2 wins. A benchmark that tests one horizon catches one row of this
-table and calls it the model's ranking. The crossover for this series sits somewhere
+days out, a foundation model wins: Moirai-2 at 7 and 14 days, and Toto at 30 days. A
+benchmark that tests one horizon catches one row of this table and calls it the
+model's ranking. The crossover for this series sits somewhere
 between day 1 and day 7. This study does not localize it further.
 
 ### Read these caveats before quoting the numbers
@@ -294,7 +314,7 @@ between day 1 and day 7. This study does not localize it further.
   runner failures I left visible. Each horizon is longer than 1,024 steps, and the part
   of TimesFM that produces the spread values (its quantile head) refuses anything past
   that (`results/matrix.log` has the error). Its 6 wins therefore come from 36 cells
-  while Chronos-2's 13 come from 38. Toto's crash on the 1-day daily-demand cell was
+  while Chronos-2's 12 come from 38. Toto's crash on the 1-day daily-demand cell was
   fixed and that cell re-run. `results/matrix.log` predates the re-run.
 - Every model ran zero-shot. No fine-tuning, which would move all of these.
 
@@ -614,7 +634,7 @@ advantage here, then the harness is leaking (the model got to see part of the an
 the metric is broken, or the baseline is a straw man. On white noise the best possible
 forecast is the mean of the history, which is what `naive_mean` does. In
 `results/bakeoff_full2*`, TimesFM and both Chronos variants land within 1% of
-`naive_mean` on white noise. In the artifact, Toto sits 1.4% to 2.8% above `naive_mean`
+`naive_mean` on white noise. In the artifact, Toto sits 0.2% to 1.1% above `naive_mean`
 and Moirai-2 sits 0.1% to 2.7% above it, depending on the horizon. The control behaves
 as designed, with the sampling noise you would expect.
 
@@ -725,11 +745,17 @@ with heavily overlapping horizons.
 ### Point forecasts are not the same statistic across models
 
 Chronos-2 is scored on its median (`models.py`), TimesFM on its point output,
-Chronos-Bolt on its mean output, Toto on the mean of its samples. Moirai-2 is scored on
+Chronos-Bolt on its mean output, Toto on the median of its samples. Moirai-2 is scored on
 its median: the runner asks gluonts for `.mean`, and gluonts logged "the median is
 being returned instead" in all 38 Moirai cells of `results/matrix.log`. Errors measured
 as absolute differences are kinder to medians, so models scored on a median get a small
 edge. The study notes this and does not correct for it.
+
+Until 22 Nov 2026, Toto's point forecast was the mean of its 256 samples. The correction
+note in Toto's section shows how far a few extreme samples dragged that mean. Toto's
+saved forecasts already had a column with the median of the same samples. I rewrote the
+point forecasts from that column and did not rerun the model.
+`results/matrix.log` predates the change and still shows Toto's mean-based scores.
 
 ### Context caps depended on the model in the bundled runs
 
@@ -785,13 +811,20 @@ It is the one run with MSTL included and both harness bugs fixed. `bakeoff_full*
 `2`) predates the origin-count fix and scores a whole panel's seasonal strength (how
 much of a series' variation is its repeating cycle) from its first series alone.
 `*_smoke` and `*_mstlsmoke` are 6 to 8 origin sanity runs. They are kept so the
-corrections stay auditable. Do not cite them.
+corrections stay auditable. Do not cite them. In the `bakeoff_*.json` files and both
+`run_full*.log` files, the note on why Toto did not run still says
+"Datadog Toto-2.0 (current GIFT-Eval leader)". I left that 29 Jul 2026 wording as
+recorded. Toto's section above has the checkpoint this study ran and Toto-2.0's
+GIFT-Eval rank on 22 Nov 2026.
 
 The committed artifacts also predate four code fixes made after review, each disclosed
 where it lives: the GBDT feature-phase fix and the shared context slice (both above),
 the `score.py` WQL normalization, and the Toto sampling seed. Each fix changes future
-runs, not the committed numbers. A full rerun under the fixed harness, ideally with the
-Toto-2.0 weights, is the natural next run.
+runs, not the committed numbers. The committed numbers do include one later change. On
+22 Nov 2026 Toto's point forecast switched from the mean of its samples to their median
+(see [Point forecasts](#point-forecasts-are-not-the-same-statistic-across-models)
+above). A full rerun under the fixed harness, ideally with the Toto-2.0 weights, is the
+natural next run.
 
 ---
 
@@ -799,7 +832,7 @@ Toto-2.0 weights, is the natural next run.
 
 Code: MIT ([`LICENSE`](LICENSE)). Data and model weights carry their own terms, listed
 in [`NOTICE.md`](NOTICE.md). Note **Moirai-2's weights are CC-BY-NC-4.0
-(non-commercial)**. TimesFM, Chronos and Toto are Apache-2.0.
+(non-commercial)**. The TimesFM 2.5, Chronos and Toto weights used here are Apache-2.0.
 
 ---
 

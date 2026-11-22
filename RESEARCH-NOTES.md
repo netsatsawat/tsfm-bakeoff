@@ -10,7 +10,7 @@ both committed.
 
 One correction pass happened after an external review, and I would rather flag it
 than hide it: the model I ran from Datadog is **Toto-Open-Base-1.0**, not the newer
-Toto-2.0 family that tops GIFT-Eval. Earlier drafts of these notes and the result key
+Toto-2.0 family (released 14 May 2026). Earlier drafts of these notes and the result key
 `toto_2p0` named it wrong; the key stays (it is baked into the committed artifacts)
 and the prose here now says what actually ran. Section 5's daily-data sentence was
 also corrected against the artifact it cites.
@@ -26,7 +26,7 @@ Measured with `pip install --dry-run` before touching the environment.
 | **AutoETS / AutoTheta / MSTL** | `statsforecast==2.1.1` | installs clean |
 | **Histogram GBDT** | `scikit-learn` 1.7.2 | already present, `HistGradientBoostingRegressor` |
 | LightGBM | `lightgbm==4.7.0` | **installs but cannot load**: `libomp.dylib` missing on this Mac. Substituted sklearn's histogram GBDT, same algorithm class, no OpenMP dependency. Uninstalled to keep the env honest. |
-| **Toto** (Datadog, Toto-Open-Base-1.0) | `toto-ts==0.2.0` | **REFUSED to coexist**. Dependency closure downgrades `torch 2.11.0 -> 2.7.0`, `numpy 2.2.6 -> 1.26.4`, `pandas 2.3.3 -> 2.2.3`, and hard-pins `jupyter==1.1.1`. Would break the working TimesFM install. (The newer Toto-2.0 family leads GIFT-Eval; running it is queued work.) |
+| **Toto** (Datadog, Toto-Open-Base-1.0) | `toto-ts==0.2.0` | **REFUSED to coexist**. Dependency closure downgrades `torch 2.11.0 -> 2.7.0`, `numpy 2.2.6 -> 1.26.4`, `pandas 2.3.3 -> 2.2.3`, and hard-pins `jupyter==1.1.1`. Would break the working TimesFM install. (Running the newer Toto-2.0 family is queued work.) |
 | **Moirai-2** (Salesforce) | `uni2ts==2.0.0` | **REFUSED to coexist**. Downgrades `torch -> 2.4.1`, `numpy -> 1.26.4`, `pandas -> 2.1.4`, pulls jax + lightning + tensorboard. |
 
 **Finding worth publishing on its own:** you cannot benchmark the leading TSFMs in one
@@ -392,7 +392,7 @@ fine-tuning path, so treat it as available-and-documented rather than measured.
 ## 8. Still open
 
 1. **Rerun Toto with the Toto-2.0 weights.** The checkpoint benchmarked here is
-   Toto-Open-Base-1.0; the 2.0 family that tops GIFT-Eval is the natural next
+   Toto-Open-Base-1.0; the newer 2.0 family is the natural next
    opponent, and the rerun would also pick up the post-review harness fixes.
 2. **Fine-tuning.** TimesFM ships a LoRA example (Apr 2026); everything here is
    zero-shot. The single largest unexplored lever, since zero-shot plus physical
