@@ -11,10 +11,13 @@ packages here demand mutually incompatible numeric stacks, measured with
 | `toto-ts==0.2.0` (Toto, checkpoint Toto-Open-Base-1.0) | torch 2.11.0 to **2.7.0**, numpy 2.2.6 to **1.26.4**, pandas 2.3.3 to **2.2.3** | hard-pins `jupyter==1.1.1` |
 | `uni2ts==2.0.0` (Moirai-2) | torch to **2.4.1**, numpy to **1.26.4**, pandas to **2.1.4** | pulls jax, lightning, tensorboard |
 
-The numpy downgrade is the one that actually breaks things. NumPy 2.0 changed the
-C ABI, so any extension compiled against 2.x fails to load against 1.26. This is
-binary incompatibility, not a version-label disagreement; no resolver flag gets around
-it.
+pip will not resolve either package next to the core pins. No torch version meets both
+of their torch pins: `toto-ts` pins `torch==2.7.0` and `uni2ts` pins `torch<2.5`.
+Moirai's stack also breaks if you force numpy 2.x under it. NumPy 2.0 changed its C
+ABI, and a package built against NumPy 1.x will not work with NumPy 2.0
+([NumPy's guide](https://numpy.org/doc/stable/dev/depending_on_numpy.html)). Moirai's
+pandas 2.1.4 was built against NumPy 1.x. On numpy 2.2.6 it fails at import with
+`ValueError: numpy.dtype size changed`.
 
 So: **one virtualenv per family, forecasts handed off on disk.** Each runner writes
 under `forecasts/`; `score.py` reads those and computes every metric while importing

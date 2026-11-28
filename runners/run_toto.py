@@ -8,9 +8,9 @@ compatibility: it came from the toto-ts 0.2.0 PACKAGE version, not a model gener
 
     .venv-toto/bin/python runners/run_toto.py
 
-Toto cannot share an environment with TimesFM: `toto-ts==0.2.0` pins numpy back to 1.26.4,
-and NumPy 2.0 changed the C ABI, so extensions compiled against 2.x will not load. This
-runner therefore imports NO core-family model code. It reads the plan (which origins, which
+Toto cannot share an environment with TimesFM: `toto-ts==0.2.0` pins exact versions
+(numpy 1.26.4, torch 2.7.0, pandas 2.2.3) that pip cannot resolve next to the core pins.
+This runner therefore imports NO core-family model code. It reads the plan (which origins, which
 context) from the truth file that run_core.py already wrote, so both families forecast
 exactly the same tasks.
 

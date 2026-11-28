@@ -425,15 +425,22 @@ of each package per environment. These models disagree about which versions they
 | environment | torch | numpy | why isolated |
 |---|---|---|---|
 | core | 2.13.0 | 2.2.6 | TimesFM + Chronos x2 + classical + ML + naive |
-| toto | 2.7.0 | 1.26.4 | `toto-ts==0.2.0` pins numpy back |
+| toto | 2.7.0 | 1.26.4 | `toto-ts==0.2.0` pins torch and numpy back |
 | moirai | 2.4.1 | 1.26.4 | `uni2ts==2.0.0` pins torch and numpy back |
 
-NumPy 2.0 changed its C ABI, the binary interface that other packages are compiled
-against. A package built for numpy 2.x will not load against numpy 1.26. The failure
-is **binary incompatibility, not a version-label disagreement**. No pip option fixes it,
-and no amount of `--force-reinstall` will either. The symptom is an import-time
-`ValueError: numpy.dtype size changed`, which reads like a corrupt install and is not
-one.
+`toto-ts==0.2.0` pins exact versions, including `numpy==1.26.4` and `torch==2.7.0`.
+`uni2ts==2.0.0` pins `numpy~=1.26.0` (any 1.26 release) and `torch<2.5`. pip will not install either package
+next to the core pins, and no torch version meets both of their torch pins.
+
+For moirai, forcing numpy 2.2.6 past the pins does not work either. NumPy 2.0 changed its
+C ABI, the binary interface that other packages are compiled against. A package built
+against NumPy 1.x will not work with NumPy 2.0
+([NumPy's guide](https://numpy.org/doc/stable/dev/depending_on_numpy.html)). In the moirai
+environment, pip installs pandas 2.1.4: uni2ts needs gluonts 0.14, and gluonts 0.14.4 needs a
+pandas older than 2.2. pandas first worked with NumPy 2.0 in release 2.2.2
+([release notes](https://pandas.pydata.org/docs/whatsnew/v2.2.2.html)). On numpy 2.2.6,
+pandas 2.1.4 fails at import with `ValueError: numpy.dtype size changed`. The error looks
+like a corrupt install, and reinstalling pandas 2.1.4 does not fix it.
 
 The models therefore run in three isolated Python environments, one per model group
 (core, toto and moirai), and hand their forecasts to each other on disk. Building that

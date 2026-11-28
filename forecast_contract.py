@@ -2,10 +2,11 @@
 
 WHY THIS EXISTS
 Toto and Moirai cannot share a Python environment with TimesFM. `toto-ts==0.2.0` forces
-torch 2.11->2.7, numpy 2.2.6->1.26.4 and pandas 2.3.3->2.2.3; `uni2ts==2.0.0` forces
-torch->2.4.1, numpy->1.26.4, pandas->2.1.4. The numpy 2.x -> 1.26 move is the fatal one:
-NumPy 2.0 changed the C ABI, so extensions compiled against 2.x will not load against 1.26.
-One environment cannot satisfy all of them.
+torch down to 2.7.0, numpy to 1.26.4 and pandas to 2.2.3. `uni2ts==2.0.0` forces
+torch->2.4.1, numpy->1.26.4, pandas->2.1.4. pip cannot resolve those pins together, and
+the two torch pins exclude each other. Moirai's stack also cannot be forced onto numpy 2.x:
+NumPy 2.0 changed the C ABI, and extensions built against 1.x (its pandas 2.1.4) will not
+load against 2.x. One environment cannot satisfy all of them.
 
 So each model family runs in its own virtualenv and writes forecasts to disk. `score.py`
 reads those files and computes every metric. The scorer imports no model and no framework,
